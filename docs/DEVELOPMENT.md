@@ -113,7 +113,7 @@ python3 scripts/verify_artifacts.py --video /tmp/reelix-smoke/clip.mp4 --expect 
 
 ## Continuous integration
 
-`packaging/github-ci.yml` is the GitHub Actions workflow (Ubuntu 24.04 + FFmpeg: fmt, clippy, tests, release build, CLI smoke). GitHub requires the `workflow` OAuth scope to create or update files under `.github/workflows/`; the release commit keeps the workflow under `packaging/` because the initial push token only has `repo` and `gist`. To activate CI, copy it to `.github/workflows/ci.yml` and push with a token that has the `workflow` scope (or add the file in the GitHub web UI).
+`.github/workflows/ci.yml` is the GitHub Actions workflow (Ubuntu 24.04 + FFmpeg: fmt, clippy, tests, release build, CLI smoke). GitHub requires the `workflow` OAuth scope to create or update files under `.github/workflows/` with a git push; tokens without that scope can still add the file through the GitHub API or web UI, which is how the initial workflow was installed. If you edit the workflow with a scope-limited token, update it via the API/web UI or re-authenticate with `gh auth refresh -s workflow`.
 
 ## Test layout
 

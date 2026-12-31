@@ -347,7 +347,7 @@ See [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) for debugging workflows, headful 
 
 ## Verification and CI
 
-The GitHub Actions workflow is defined in [`packaging/github-ci.yml`](packaging/github-ci.yml). It runs `cargo fmt --check`, `cargo clippy --all-targets -- -D warnings`, `cargo test --all-targets` (headless-safe; display tests skip cleanly), `cargo build --release --locked`, and a CLI smoke check on Ubuntu 24.04 with FFmpeg installed. It lives under `packaging/` because the OAuth token used for the initial repository push does not carry GitHub's `workflow` scope (which is required to create `.github/workflows/*`); copy it to `.github/workflows/ci.yml` and commit with a workflow-scoped token to activate CI. Local verification on the current X11 desktop exercises real screen capture, recording with system audio, the picker overlay, GUI capture/editor flows and Video Studio playback/export; artifacts are validated with `scripts/verify_artifacts.py` and `ffprobe`.
+The GitHub Actions workflow lives at [`.github/workflows/ci.yml`](.github/workflows/ci.yml). It runs `cargo fmt --check`, `cargo clippy --all-targets -- -D warnings`, `cargo test --all-targets` (headless-safe; display tests skip cleanly), `cargo build --release --locked`, and a CLI smoke check on Ubuntu 24.04 with FFmpeg installed. (GitHub OAuth tokens without the `workflow` scope cannot push changes to `.github/workflows/*`; the workflow was added through the GitHub API.) Local verification on the current X11 desktop exercises real screen capture, recording with system audio, the picker overlay, GUI capture/editor flows and Video Studio playback/export; artifacts are validated with `scripts/verify_artifacts.py` and `ffprobe`.
 
 ## Credits and license
 
