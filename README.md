@@ -69,6 +69,9 @@ install -Dm644 packaging/io.github.codyedwin.Reelix.desktop ~/.local/share/appli
 install -Dm644 assets/io.github.codyedwin.Reelix.svg ~/.local/share/icons/hicolor/scalable/apps/io.github.codyedwin.Reelix.svg
 ```
 
+The installer rewrites the installed desktop entry to use an absolute `Exec`
+path (`~/.local/bin/reelix`), so the application-menu launcher and desktop
+shortcuts still work when a session's `PATH` does not include `~/.local/bin`.
 Then launch **Reelix** from your application menu or run `reelix gui`.
 
 ## Quick start

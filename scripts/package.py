@@ -24,6 +24,17 @@ ROOT = Path(__file__).resolve().parent.parent
 APP_ID = "io.github.codyedwin.Reelix"
 
 
+def desktop_entry_text(exec_path: str) -> str:
+    """Render the desktop entry with an absolute Exec path.
+
+    Desktop launchers started from a panel session often inherit a PATH that
+    does not include ~/.local/bin (the XFCE session on this machine does not),
+    so an installed entry must name the installed binary explicitly.
+    """
+    template = (ROOT / "packaging" / f"{APP_ID}.desktop").read_text(encoding="utf-8")
+    return template.replace("Exec=reelix ", f"Exec={exec_path} ")
+
+
 def version() -> str:
     for line in (ROOT / "Cargo.toml").read_text(encoding="utf-8").splitlines():
         if line.strip().startswith("version") and "=" in line:
@@ -80,6 +91,9 @@ PREFIX="${PREFIX:-$HOME/.local}"
 mkdir -p "$PREFIX/bin" "$PREFIX/share/applications" "$PREFIX/share/icons/hicolor/scalable/apps"
 install -m 755 "$HERE/bin/reelix" "$PREFIX/bin/reelix"
 install -m 644 "$HERE/share/applications/io.github.codyedwin.Reelix.desktop" "$PREFIX/share/applications/io.github.codyedwin.Reelix.desktop"
+# Point the installed entry at the real binary path (sessions often do not put
+# ~/.local/bin on PATH for panel launchers).
+sed -i "s|^Exec=reelix |Exec=$PREFIX/bin/reelix |" "$PREFIX/share/applications/io.github.codyedwin.Reelix.desktop"
 install -m 644 "$HERE/share/icons/hicolor/scalable/apps/io.github.codyedwin.Reelix.svg" "$PREFIX/share/icons/hicolor/scalable/apps/io.github.codyedwin.Reelix.svg"
 if command -v update-desktop-database >/dev/null 2>&1; then
   update-desktop-database "$PREFIX/share/applications" >/dev/null 2>&1 || true
@@ -113,7 +127,9 @@ def install_local(binary: Path, prefix: Path) -> None:
     target = bin_dir / "reelix"
     shutil.copy2(binary, target)
     target.chmod(0o755)
-    shutil.copy2(ROOT / "packaging" / f"{APP_ID}.desktop", apps / f"{APP_ID}.desktop")
+    (apps / f"{APP_ID}.desktop").write_text(
+        desktop_entry_text(str(bin_dir / "reelix")), encoding="utf-8"
+    )
     shutil.copy2(ROOT / "assets" / f"{APP_ID}.svg", icons / f"{APP_ID}.svg")
     shutil.copy2(ROOT / "packaging" / f"{APP_ID}.metainfo.xml", metainfo / f"{APP_ID}.metainfo.xml")
     if shutil.which("update-desktop-database"):

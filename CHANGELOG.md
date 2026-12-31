@@ -6,6 +6,13 @@ All notable changes to Reelix are documented here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- Packaging: the installed desktop entry now uses an absolute `Exec` path
+  (`<prefix>/bin/reelix`), so launchers from the applications menu work in
+  sessions whose `PATH` does not include `~/.local/bin`; the duplicate
+  `Graphics` category was removed from the entry and its desktop actions.
+
 ## [1.0.0] — 2026-12-31
 
 ### Added
