@@ -1,0 +1,11 @@
+/target/
+/dist/
+*.mp4
+*.mkv
+*.webm
+*.png.tmp
+*.log
+.DS_Store
+__pycache__/
+*.pyc
+/tmp/

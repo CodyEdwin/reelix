@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.codyedwin.Reelix</id>
+  <name>Reelix</name>
+  <summary>High-end screen recorder and screenshot studio</summary>
+  <metadata_license>MIT</metadata_license>
+  <project_license>MIT</project_license>
+  <developer_name>CodyEdwin</developer_name>
+  <description>
+    <p>
+      Reelix is a native Rust screen recorder and screenshot studio for Linux.
+      Record your full screen, a region or a window with system audio, microphone
+      and an optional webcam overlay. Capture screenshots, annotate them with
+      arrows, boxes, text and privacy pixelation, then export or copy them.
+    </p>
+  </description>
+  <launchable type="desktop-id">io.github.codyedwin.Reelix.desktop</launchable>
+  <url type="homepage">https://github.com/CodyEdwin/reelix</url>
+  <releases>
+    <release version="1.0.0" date="2026-12-31">
+      <description><p>Initial release.</p></description>
+    </release>
+  </releases>
+  <content_rating type="oars-1.1"/>
+</component>

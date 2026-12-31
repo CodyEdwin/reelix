@@ -1,0 +1,21 @@
+[Desktop Entry]
+Type=Application
+Name=Reelix
+GenericName=Screen Recorder & Screenshot Studio
+Comment=Record your screen, capture screenshots and annotate them
+Exec=reelix gui
+Icon=io.github.codyedwin.Reelix
+Terminal=false
+Categories=AudioVideo;Recorder;Graphics;Graphics;RasterGraphics;
+Keywords=screen;record;recorder;screenshot;capture;annotate;video;
+StartupNotify=true
+StartupWMClass=reelix
+Actions=Record;Screenshot;
+
+[Desktop Action Record]
+Name=Start recording
+Exec=reelix record --select-region
+
+[Desktop Action Screenshot]
+Name=Take a screenshot
+Exec=reelix screenshot --select-region --no-edit
